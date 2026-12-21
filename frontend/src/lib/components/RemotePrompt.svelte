@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
+	import { base } from "$app/paths";
 	import { Drawer, Icon, type ButtonAction } from "glow";
 	import { remote } from "$lib/remote.svelte";
 
@@ -14,7 +15,7 @@
 
 	function openControls() {
 		remote.closeCast();
-		goto("/remote");
+		goto(`${base}/remote`);
 	}
 
 	function disconnect() {

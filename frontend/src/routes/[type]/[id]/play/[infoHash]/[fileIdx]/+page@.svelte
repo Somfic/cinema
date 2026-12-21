@@ -2,6 +2,7 @@
 	import { onDestroy } from "svelte";
 	import { page } from "$app/state";
 	import { goto } from "$app/navigation";
+	import { base } from "$app/paths";
 	import {
 		type MediaItem,
 		type Stream,
@@ -200,7 +201,7 @@
 		if (episode !== null) qs.set("e", String(episode));
 		const q = qs.toString();
 		goto(
-			`/${mediaType}/${mediaId}/play/${stream.info_hash}/${stream.file_idx}${q ? `?${q}` : ""}`,
+			`${base}/${mediaType}/${mediaId}/play/${stream.info_hash}/${stream.file_idx}${q ? `?${q}` : ""}`,
 		);
 	}
 
@@ -320,7 +321,7 @@
 	});
 
 	function close() {
-		goto(`/${mediaType}/${mediaId}`);
+		goto(`${base}/${mediaType}/${mediaId}`);
 	}
 </script>
 

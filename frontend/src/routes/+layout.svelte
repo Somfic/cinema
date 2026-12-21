@@ -3,12 +3,17 @@
   import type { SidebarItem } from "glow/layout";
   import { page } from "$app/state";
   import { goto } from "$app/navigation";
+  import { base } from "$app/paths";
   import RemotePrompt from "$lib/components/RemotePrompt.svelte";
   import { remote } from "$lib/remote.svelte";
   import { downloadManager } from "$lib/downloads.svelte";
   import { api } from "$lib/api";
+  import { stripBase } from "$lib/utils";
 
   let { children } = $props();
+
+  // Route paths below are app-relative; `page.url` and `window.location` carry the deploy prefix.
+  const route = $derived(stripBase(page.url.pathname));
 
   // Connect, register this client and start tracking presence (browser-only).
   $effect(() => {
@@ -25,10 +30,10 @@
   // for /remote itself, which is a phone-only control surface.
   $effect(() => {
     if (remote.mode !== "remote" || remote.tvState?.playing) return;
-    if (page.url.pathname === "/remote") return;
+    if (route === "/remote") return;
     // Include the query string so the TV follows season/episode selection
     // (and shows the episode still as its backdrop).
-    remote.sendNavigate(page.url.pathname + page.url.search);
+    remote.sendNavigate(route + page.url.search);
   });
 
   // Remote side: when the TV starts playing, jump the phone to the full-screen
@@ -45,13 +50,13 @@
       if (!wasPlaying) {
         wasPlaying = true;
         remote.closeCast();
-        if (page.url.pathname !== "/remote") goto("/remote");
+        if (route !== "/remote") goto(`${base}/remote`);
       }
     } else if (wasPlaying) {
       clearTimeout(leaveTimer);
       leaveTimer = setTimeout(() => {
         wasPlaying = false;
-        if (window.location.pathname === "/remote") history.back();
+        if (stripBase(window.location.pathname) === "/remote") history.back();
       }, 2500);
     }
   });
@@ -60,16 +65,16 @@
   // Hidden on the TV (which is a lean-back surface driven by the phone) and on
   // /remote, which is a full-screen phone-only control surface.
   const showSidebar = $derived(
-    remote.mode !== "tv" && page.url.pathname !== "/remote",
+    remote.mode !== "tv" && route !== "/remote",
   );
 
   const topItems: SidebarItem[] = [
-    { label: "Home", href: "/", icon: "House" },
-    { label: "Cache", href: "/cache", icon: "HardDrive" },
+    { label: "Home", href: `${base}/`, icon: "House" },
+    { label: "Cache", href: `${base}/cache`, icon: "HardDrive" },
   ];
 
   const bottomItems: SidebarItem[] = [
-    { label: "Settings", href: "/settings", icon: "Settings" },
+    { label: "Settings", href: `${base}/settings`, icon: "Settings" },
   ];
 
   const TITLES: Record<string, string> = {
@@ -77,7 +82,7 @@
     "/cache": "Cache",
     "/settings": "Settings",
   };
-  const title = $derived(TITLES[page.url.pathname] ?? "Cinema");
+  const title = $derived(TITLES[route] ?? "Cinema");
 
   const sidebarConfig = { title: "Cinema", topItems, bottomItems };
 </script>

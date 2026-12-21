@@ -14,6 +14,7 @@
 	import { remote } from "$lib/remote.svelte";
 	import { page } from "$app/state";
 	import { goto, replaceState } from "$app/navigation";
+	import { base } from "$app/paths";
 	import { onMount } from "svelte";
 	import { browser } from "$app/environment";
 	import { fade } from "svelte/transition";
@@ -258,7 +259,7 @@
 									mediaType={item.media_type}
 									tmdbId={item.tmdb_id}
 									progress={pct}
-									onclick={() => goto(`/${item.media_type}/${item.tmdb_id}`)}
+									onclick={() => goto(`${base}/${item.media_type}/${item.tmdb_id}`)}
 								>
 									{#snippet bottomLeft()}
 										<Text size="xs" variant="muted">
@@ -276,7 +277,7 @@
 									posterPath={item.poster_path}
 									mediaType={item.media_type}
 									tmdbId={item.tmdb_id}
-									onclick={() => goto(`/${item.media_type}/${item.tmdb_id}`)}
+									onclick={() => goto(`${base}/${item.media_type}/${item.tmdb_id}`)}
 								>
 									{#snippet bottomLeft()}
 										<Text size="xs" variant="muted">{item.title}</Text>
@@ -305,7 +306,7 @@
 							posterPath={item.poster_path}
 							mediaType={item.media_type}
 							tmdbId={item.tmdb_id}
-							onclick={() => goto(`/${item.media_type}/${item.tmdb_id}`)}
+							onclick={() => goto(`${base}/${item.media_type}/${item.tmdb_id}`)}
 						>
 							{#snippet bottomLeft()}
 								<Text size="xs" variant="muted">{item.title}</Text>

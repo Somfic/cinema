@@ -1,3 +1,4 @@
+import { base } from "$app/paths";
 import { api } from "$lib/api";
 import type { DownloadStatus, MediaType, PretranscodingStatus } from "./schema";
 
@@ -64,4 +65,9 @@ export function rgbToHex(rgb: string, scale = 1): string {
 	);
 	const hex = (n: number) => n.toString(16).padStart(2, "0");
 	return `#${hex(r)}${hex(g)}${hex(b)}`;
+}
+
+/** A pathname with the deploy prefix (`base`) removed, e.g. `/cinema/cache` -> `/cache`. */
+export function stripBase(pathname: string): string {
+	return base && pathname.startsWith(base) ? pathname.slice(base.length) || "/" : pathname;
 }

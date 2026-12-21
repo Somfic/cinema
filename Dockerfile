@@ -25,6 +25,10 @@ RUN bun install --cwd frontend --trust
 ENV SQLX_OFFLINE=true
 RUN cargo build --locked --release
 
+# The proxy serves this app under a path prefix (e.g. /cinema); the frontend needs it at
+# build time. Empty (the default) builds for the root.
+ARG BASE_PATH=""
+ENV BASE_PATH=$BASE_PATH
 RUN bun run --cwd frontend build
 
 FROM debian:trixie-slim

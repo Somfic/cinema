@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from "$app/state";
 	import { goto, replaceState } from "$app/navigation";
+	import { base } from "$app/paths";
 	import { onDestroy } from "svelte";
 	import { fade } from "svelte/transition";
 	import {
@@ -353,7 +354,7 @@
 
 	// ── Navigation ──
 	function path(season?: number, episode?: number) {
-		let p = `/${type}/${id}`;
+		let p = `${base}/${type}/${id}`;
 		if (season != null) p += `/${season}`;
 		if (season != null && episode != null) p += `/${episode}`;
 		return p;
@@ -381,7 +382,7 @@
 	function handleCast() {
 		if (remote.mode === "remote") {
 			// Already connected: jump to the controls if playing, else show status.
-			if (remote.tvState?.playing) goto("/remote");
+			if (remote.tvState?.playing) goto(`${base}/remote`);
 			else remote.openCast();
 			return;
 		}

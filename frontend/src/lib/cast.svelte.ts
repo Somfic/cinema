@@ -11,12 +11,13 @@
 // HLS session with fMP4 segments covering the whole file.
 
 import { browser } from "$app/environment";
+import { base } from "$app/paths";
 
 const SDK_SRC =
 	"https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1";
 
 /** Solid black image used as the receiver's background — see `load`. */
-const CAST_BACKGROUND = "/cast-background.png";
+const CAST_BACKGROUND = `${base}/cast-background.png`;
 
 /** A sideloaded caption track. `url` must be absolute and CORS-readable. */
 export interface CastTextTrack {

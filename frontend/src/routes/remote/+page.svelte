@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from "svelte";
 	import { goto } from "$app/navigation";
+	import { base } from "$app/paths";
 	import { Button, Icon } from "glow";
 	import { remote } from "$lib/remote.svelte";
 	import { downloadManager } from "$lib/downloads.svelte";
@@ -148,7 +149,7 @@
 
 	// Bounce out if we somehow land here without an active remote session.
 	$effect(() => {
-		if (remote.mode !== "remote") goto("/");
+		if (remote.mode !== "remote") goto(`${base}/`);
 	});
 </script>
 

@@ -7,7 +7,9 @@ const config = {
 	kit: {
 		adapter: adapter({ fallback: 'index.html' }),
 		paths: {
-			base: ''
+			// Set at build time when a proxy serves this app under a prefix (e.g. /cinema);
+			// empty when run on its own.
+			base: process.env.BASE_PATH ?? ''
 		}
 	},
 	vitePlugin: {

@@ -1,3 +1,4 @@
+import { base } from "$app/paths";
 import { api } from "$lib/api";
 import { browserCapabilities, castCapabilities } from "$lib/capabilities";
 import { downloadManager } from "$lib/downloads.svelte";
@@ -387,7 +388,8 @@ export class PlaybackSession {
 			this.hlsSessionId = playback.session_id;
 			this.resumeAt = resumeAt;
 			if (playback.duration) this.mediaDuration = playback.duration;
-			this.streamUrl = playback.url;
+			// The server returns a root-absolute path; the browser needs the prefix.
+			this.streamUrl = `${base}${playback.url}`;
 			this.#currentlyPlaying = { info_hash: hash, file_idx: idx };
 		} catch (e: unknown) {
 			const msg = e instanceof Error ? e.message : String(e);

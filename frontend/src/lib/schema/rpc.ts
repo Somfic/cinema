@@ -5,6 +5,7 @@ import {
 	type HttpVerb,
 } from "./index";
 import { RpcError, type RpcErrorPayload } from "./error";
+import { base } from "$app/paths";
 
 export { RpcError };
 export type { RpcErrorPayload };
@@ -12,10 +13,10 @@ export type { UnlistenFn } from "./index";
 
 const WS_URL =
 	typeof window !== "undefined"
-		? `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/api/ws`
+		? `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}${base}/api/ws`
 		: undefined;
 
-const rpc: Conn = defaultRpc({ baseUrl: "/api/rpc", wsUrl: WS_URL });
+const rpc: Conn = defaultRpc({ baseUrl: `${base}/api/rpc`, wsUrl: WS_URL });
 
 
 export const conn = rpc;

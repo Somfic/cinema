@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
+	import { base } from "$app/paths";
 	import { type MediaItem, type WatchHistoryItem } from "$lib/schema";
 	import { api } from "$lib/api";
 	import { imageUrl } from "$lib/utils";
@@ -385,7 +386,7 @@
 							aspectRatio: "2/3",
 						}}
 						mediaLayout="overlay"
-						onclick={() => goto(`/${sim.media_type}/${sim.id}`)}
+						onclick={() => goto(`${base}/${sim.media_type}/${sim.id}`)}
 					>
 						{#snippet bottomLeft()}
 							<Text size="xs" variant="on-image">{sim.title}</Text>

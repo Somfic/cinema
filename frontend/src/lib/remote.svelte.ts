@@ -11,9 +11,11 @@
 
 import { browser } from "$app/environment";
 import { goto } from "$app/navigation";
+import { base } from "$app/paths";
 import { toast } from "glow";
 import type { ClientPresence, Stream } from "$lib/schema";
 import { announce, conn, listen, onOpen, publish, type UnlistenFn } from "$lib/schema/rpc";
+import { stripBase } from "$lib/utils";
 
 export type Mode = "browser" | "tv" | "remote";
 export type DeviceKind = "phone" | "tablet" | "desktop";
@@ -355,6 +357,7 @@ class RemoteStore {
 	/** Launch a playback on the paired TV instead of playing locally, and jump
 	 *  the phone to the full-screen controls. */
 	cast(target: CastTarget) {
+		// Hrefs on the wire are relative to the app (no deploy prefix); receivers add `base`.
 		let href = `/${target.type}/${target.id}/play/${target.infoHash}/${target.fileIdx}`;
 		const qs = new URLSearchParams();
 		if (target.season != null) qs.set("s", String(target.season));
@@ -363,7 +366,7 @@ class RemoteStore {
 		if (q) href += `?${q}`;
 		this.send({ kind: "play_media", href });
 		this.castDrawerOpen = false;
-		goto("/remote");
+		goto(`${base}/remote`);
 	}
 
 	// ── TV side ──
@@ -394,7 +397,7 @@ class RemoteStore {
 
 	private _handleCommand(cmd: RemoteCommand) {
 		if (cmd.kind === "play_media") {
-			if (cmd.href) goto(cmd.href);
+			if (cmd.href) goto(`${base}${cmd.href}`);
 			return;
 		}
 		if (cmd.kind === "navigate") {
@@ -408,9 +411,9 @@ class RemoteStore {
 			// doesn't reload while the remote idles on the same screen. Use goto
 			// (not replaceState) so the target page re-reads season/episode from
 			// the URL — replaceState wouldn't re-run that sync.
-			const here = window.location.pathname + window.location.search;
+			const here = stripBase(window.location.pathname) + window.location.search;
 			if (!cmd.href || cmd.href === here) return;
-			goto(cmd.href, { replaceState: true, noScroll: true, keepFocus: true });
+			goto(`${base}${cmd.href}`, { replaceState: true, noScroll: true, keepFocus: true });
 			return;
 		}
 		if (cmd.kind === "back") {
